@@ -178,7 +178,7 @@ void main() {
     await ende(t);
   });
 
-  testWidgets('Anmelde-QR für Apps mit der Karte angemeldet → Hinweis aufs Rosenweg-Konto', (t) async {
+  testWidgets('Anmelde-QR für Apps abgelehnt (altes Portal, Token) → Hinweis aufs Portal', (t) async {
     await zeigen(t, const Size(412, 900), vorher: (a) {
       a.erzwungen['POST /api/apps/qr-ausweis'] =
           (status: 403, json: {'error': 'Nur mit Browser-Login (Rosenweg-Konto) möglich, nicht mit der Karte'});
@@ -187,7 +187,8 @@ void main() {
     await t.tap(find.text('App auf eigenem Handy'));
     await t.pump();
     await t.pump();
-    expect(find.textContaining('nur, wenn du mit dem Rosenweg-Konto angemeldet bist'), findsOneWidget);
+    expect(find.textContaining('gibt es mit dieser Anmeldung gerade nicht'), findsOneWidget);
+    expect(find.textContaining('rosenweg4303.ch/smartphones'), findsOneWidget);
     await ende(t);
   });
 
@@ -227,16 +228,21 @@ void main() {
     await t.pumpAndSettle();
     expect(a.anfragen.any((r) => r.methode == 'PUT' && r.pfad == '/api/telefonanlage/ich/erreichbarkeit'), isTrue);
 
-    // Geraete und Anmelde-QR (nur fuer geteilte Telefone, ohne Umschalter)
+    // Geraete und Anmelde-QR: beide Codes, auch der App-QR fuer die Person am Telefon (28.11.2026)
     await zu(t, 'Geräte');
     await t.pumpAndSettle();
     expect(a.anfragen.any((r) => r.pfad == '/api/telefonanlage/meine'), isTrue);
     expect(find.text('Telefon Waschküche Haus 9'), findsOneWidget);
     await zu(t, 'Anmelde-QR');
     await t.pump();
-    expect(find.text('App auf eigenem Handy'), findsNothing);
     expect(find.byType(QrImageView), findsOneWidget);
     expect(a.anfragen.any((r) => r.methode == 'POST' && r.pfad == '/api/telefonanlage/ausweis'), isTrue);
+    await t.tap(find.text('App auf eigenem Handy'));
+    await t.pump();
+    await t.pump();
+    expect(a.anfragen.any((r) => r.methode == 'POST' && r.pfad == '/api/apps/qr-ausweis'), isTrue);
+    expect(find.byType(QrImageView), findsOneWidget);
+    expect(find.textContaining('zeig ihn nur deinem eigenen Handy'), findsOneWidget);
     await ende(t);
   });
 

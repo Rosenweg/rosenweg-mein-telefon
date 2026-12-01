@@ -139,6 +139,10 @@ class _AnmeldeQrSeiteState extends State<AnmeldeQrSeite> with WidgetsBindingObse
     final text = switch (_art) {
       QrArt.telefon => 'Am gesperrten geteilten Telefon „QR-Code scannen“ tippen und diesen Code vor die Kamera halten. '
           'Noch einfacher: Rosenweg-Karte hinten ans Telefon halten.',
+      QrArt.app when widget.api.istGeteiltesTelefon =>
+        'In der Rosenweg-App auf deinem eigenen Handy „QR-Code scannen“ tippen und die Kamera auf diesen Code halten. '
+            'Der Code meldet die App mit deinem Konto an – zeig ihn nur deinem eigenen Handy. '
+            'Du bekommst dazu eine E-Mail.',
       QrArt.app => 'In der Rosenweg-App auf deinem Handy „QR-Code scannen“ tippen und die Kamera auf diesen Code halten. '
           'Jede App meldet sich einzeln an. Ist die App auf diesem Gerät? Dann dort einfach „Mit Rosenweg-Konto anmelden“ tippen.',
     };
@@ -215,12 +219,13 @@ class _QrFehler extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 403 der Anlage: Konto nicht fuer geteilte Telefone freigeschaltet;
-    // 403 der Haupt-API: App-QR nur mit dem Rosenweg-Konto, nicht mit der Karte.
+    // 403 der Haupt-API beim App-QR: Anmeldung, die keinen QR ausstellt (Zugangstoken)
+    // oder ein Portal, das ihn mit der Karte noch nicht ausgibt (vor 28.11.2026).
     if (fehler is KeineBerechtigung) {
       final text = art == QrArt.telefon
           ? 'Dein Konto ist für geteilte Telefone nicht freigeschaltet. Melde dich bei der Technik.'
-          : 'Einen App-QR gibt es nur, wenn du mit dem Rosenweg-Konto angemeldet bist, nicht mit der Karte. '
-              'Im Menü oben rechts abmelden und mit dem Rosenweg-Konto neu anmelden.';
+          : 'Einen App-QR gibt es mit dieser Anmeldung gerade nicht (${fehlerText(fehler)}). '
+              'Im Portal unter rosenweg4303.ch/smartphones geht es mit dem Rosenweg-Konto immer.';
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Hinweis(text, art: HinweisArt.warnung),
         if (art == QrArt.telefon && zurApp != null) ...[

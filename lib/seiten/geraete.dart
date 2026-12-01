@@ -338,9 +338,9 @@ class _HandyVerbinden extends StatelessWidget {
             icon: const Icon(Icons.download_outlined),
             label: const Text('Apps-Seite öffnen'),
           ),
-          if (!api.istGeteiltesTelefon) ...[
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
+          // Auch am geteilten Telefon (seit 28.11.2026): der QR gilt fuer die angemeldete Person
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
             onPressed: () {
               Navigator.of(context).pop();
               Navigator.of(context).push(MaterialPageRoute<void>(
@@ -353,7 +353,6 @@ class _HandyVerbinden extends StatelessWidget {
             icon: const Icon(Icons.qr_code_2),
             label: const Text('Andere App mit QR anmelden'),
           ),
-          ],
         ]),
       ),
     );

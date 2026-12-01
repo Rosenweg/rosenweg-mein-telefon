@@ -76,9 +76,9 @@ class _HauptState extends State<Haupt> {
             titel: 'Anmelde-QR',
             symbol: Icons.qr_code_2_outlined,
             gewaehltSymbol: Icons.qr_code_2,
-            // geteiltes Telefon: nur der Code fuer ein (anderes) geteiltes Telefon; ein App-QR
-            // braucht das Rosenweg-Konto (die Haupt-API gibt ihn mit dem Anlage-Token nicht aus)
-            seite: (_) => AnmeldeQrSeite(api: _api, nur: s.geteiltesTelefon ? QrArt.telefon : null),
+            // Beide Codes, auch am geteilten Telefon: seit 28.11.2026 stellt die Haupt-API den
+            // App-QR auch fuer die dort angemeldete Person aus (Karte wie Schluessel, protokolliert)
+            seite: (_) => AnmeldeQrSeite(api: _api),
           ),
           // Technik-Liste nicht auf geteilten Telefonen (dort nur fuer die Person am Telefon).
           // Spaeter in "Rosenweg Geteilte Telefone" (Stefan 27.11.2026).
