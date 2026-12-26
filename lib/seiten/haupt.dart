@@ -15,7 +15,7 @@ import 'nummer.dart';
 ///    Voicemail), Gruppen – wie mein-telefon.html
 ///  * Geräte: geteilte Telefone, an denen man angemeldet ist (klingeln
 ///    lassen, abmelden), eigene Handys mit ihren Rosenweg-Apps (abmelden) –
-///    wie der Teil "Hier bist du angemeldet" von smartphones.html
+///    wie der Teil "Hier sind Sie angemeldet" von smartphones.html
 ///  * Anmelde-QR: fuer ein geteiltes Telefon oder eine App auf dem eigenen
 ///    Handy – wie pbx/web/telefon.html und smartphones.html
 ///  * Alle Handys (nur Technik/Praesident): alle Handys mit Rosenweg Telefon,

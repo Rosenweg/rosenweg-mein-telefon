@@ -242,7 +242,7 @@ void main() {
     await t.pump();
     expect(a.anfragen.any((r) => r.methode == 'POST' && r.pfad == '/api/apps/qr-ausweis'), isTrue);
     expect(find.byType(QrImageView), findsOneWidget);
-    expect(find.textContaining('zeig ihn nur deinem eigenen Handy'), findsOneWidget);
+    expect(find.textContaining('zeigen Sie ihn nur Ihrem eigenen Handy'), findsOneWidget);
     await ende(t);
   });
 

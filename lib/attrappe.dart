@@ -105,7 +105,7 @@ class Attrappe implements Transport {
       case 'GET /api/telefon/meine':
         return (status: 200, json: {'name': ich['name'], 'darf': darfGeteilt, 'sitzungen': _geteilt, 'privat': _privat});
       case 'POST /api/telefon/ausweis':
-        if (!darfGeteilt) return (status: 403, json: {'error': 'Dein Konto ist fuer geteilte Telefone nicht freigeschaltet'});
+        if (!darfGeteilt) return (status: 403, json: {'error': 'Ihr Konto ist fuer geteilte Telefone nicht freigeschaltet'});
         _qrNr++;
         return (status: 200, json: {'inhalt': 'RWTEL1:attrappe-$_qrNr', 'qr_svg': '<svg/>', 'ttl_seconds': 90});
       case 'GET /api/pbx/sip-privat':

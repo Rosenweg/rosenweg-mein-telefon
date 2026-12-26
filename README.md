@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo/rosenweg-mein-telefon-512.png" width="96" alt="Logo"></p>
 <h1 align="center">Rosenweg Mein Telefon</h1>
-<p align="center">Deine Rosenweg-Nummer einstellen: Weiterleitung, Voicemail, Geräte, Anmelde-QR für geteilte Telefone und Apps.</p>
+<p align="center">Ihre Rosenweg-Nummer einstellen: Weiterleitung, Voicemail, Geräte, Anmelde-QR für geteilte Telefone und Apps.</p>
 <p align="center"><a href="docs/anleitung.md">Anleitung</a> · <a href="https://www.rosenweg4303.ch/apps">Herunterladen</a></p>
 
 Angelegt mit `werkzeug/neue-app.sh` aus der App-Vorlage von
@@ -29,7 +29,7 @@ Computer links), für Technik und Präsident ein vierter:
 | Bereich | Was | Web-Vorbild |
 |---|---|---|
 | Nummer | eigene Nummer (kopieren), Erreichbarkeit: keine / bei Nichtabnehmen nach x s / immer weiterleiten, Zielnummer, Voicemail; Gruppen (z. B. Ring-Group Technik) | `mein-telefon.html` |
-| Geräte | geteilte Telefone, an denen man angemeldet ist (klingeln lassen, abmelden, „Anmelden“ → Anmelde-QR); eigene Handys je Handy einmal mit ihren Rosenweg-Apps (Telefon, Messenger, Karten-/QR-Sitzungen), einzeln oder alle abmelden; „Verbinden“ erklärt Rosenweg Telefon aufs eigene Handy | `mein-telefon.html`, `smartphones.html` („Hier bist du angemeldet“, `js/meine-geraete.js`) |
+| Geräte | geteilte Telefone, an denen man angemeldet ist (klingeln lassen, abmelden, „Anmelden“ → Anmelde-QR); eigene Handys je Handy einmal mit ihren Rosenweg-Apps (Telefon, Messenger, Karten-/QR-Sitzungen), einzeln oder alle abmelden; „Verbinden“ erklärt Rosenweg Telefon aufs eigene Handy | `mein-telefon.html`, `smartphones.html` („Hier sind Sie angemeldet“, `js/meine-geraete.js`) |
 | Anmelde-QR | Code für ein geteiltes Telefon (Sperrbildschirm) oder für eine Rosenweg-App auf dem eigenen Handy; gilt einmal und kurz, wird von selbst erneuert; meldet, welche App ihn eingelöst hat | `pbx/web/telefon.html`, `smartphones.html` |
 | Alle Handys (Technik, Präsident) | alle eigenen Handys mit Rosenweg Telefon (`<nummer>-p<id>`), Zugang sperren | `smartphones.html` |
 
