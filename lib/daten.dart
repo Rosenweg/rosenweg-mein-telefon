@@ -108,8 +108,8 @@ class Gruppe {
         immer: j['immer'] == true,
       );
 
-  /// "Du klingelst in der Ring-Group Technik (1000) und damit für … , auch ausserhalb der Geschäftszeiten."
-  String get satz => 'Du klingelst in der $name ($nummer)'
+  /// "Ihre Nummer klingelt in der Ring-Group Technik (1000) und damit für … , auch ausserhalb der Geschäftszeiten."
+  String get satz => 'Ihre Nummer klingelt in der $name ($nummer)'
       '${dienste.isEmpty ? '' : ' und damit für ${dienste.join(' und ')}'}'
       '${immer ? ', auch ausserhalb der Geschäftszeiten' : ', während der Geschäftszeiten'}.';
 }

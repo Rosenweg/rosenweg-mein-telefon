@@ -48,7 +48,7 @@ class _NummerSeiteState extends State<NummerSeite> {
           titel: 'Noch keine Rosenweg-Nummer',
           symbol: Icons.dialpad,
           kind: Text('Nummern bekommen alle, die mit E-Mail im Rosenweg eingetragen sind. '
-              'Fehlt deine, melde dich bei der Technik.'),
+              'Fehlt Ihre, melden Sie sich bitte bei der Technik.'),
         ),
       ]);
     }
@@ -94,7 +94,7 @@ class _NummerKarte extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final nummer = ich.nummer!;
     return Abschnitt(
-      titel: 'Deine Nummer',
+      titel: 'Ihre Nummer',
       symbol: Icons.dialpad,
       aktion: IconButton(
         tooltip: 'Nummer kopieren',
@@ -109,8 +109,8 @@ class _NummerKarte extends StatelessWidget {
             key: const Key('nummer'), style: t.displaySmall?.copyWith(fontWeight: FontWeight.bold, fontFeatures: const [FontFeature.tabularFigures()])),
         if (ich.wer.isNotEmpty) Text(ich.wer, style: t.bodyLarge),
         const SizedBox(height: 8),
-        Text('Wer im Rosenweg diese Nummer wählt, erreicht dich auf allen deinen Geräten gleichzeitig – '
-            'am eigenen Handy mit Rosenweg Telefon und an jedem geteilten Telefon, an dem du gerade angemeldet bist.',
+        Text('Wer im Rosenweg diese Nummer wählt, erreicht Sie auf allen Ihren Geräten gleichzeitig – '
+            'am eigenen Handy mit Rosenweg Telefon und an jedem geteilten Telefon, an dem Sie gerade angemeldet sind.',
             style: t.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
       ]),
     );
@@ -191,7 +191,7 @@ class _ErreichbarkeitKarteState extends State<ErreichbarkeitKarte> {
     final durch = widget.zuletztDurch;
     final zuletzt = widget.zuletzt == null
         ? null
-        : 'Zuletzt geändert ${zeitKurz(widget.zuletzt)}${durch != null && durch != 'selbst' ? ' durch $durch' : ' von dir'}';
+        : 'Zuletzt geändert ${zeitKurz(widget.zuletzt)}${durch != null && durch != 'selbst' ? ' durch $durch' : ' von Ihnen'}';
 
     Widget wahl(Weiterleitung w, String titel, String text) => RadioListTile<Weiterleitung>(
           key: Key('wl-${w.wert}'),
@@ -204,16 +204,16 @@ class _ErreichbarkeitKarteState extends State<ErreichbarkeitKarte> {
     return Abschnitt(
       titel: 'Erreichbarkeit',
       symbol: Icons.phone_forwarded_outlined,
-      erklaerung: 'Was passiert, wenn jemand deine Nummer anruft. Gilt ab dem nächsten Anruf.',
+      erklaerung: 'Was passiert, wenn jemand Ihre Nummer anruft. Gilt ab dem nächsten Anruf.',
       kind: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         RadioGroup<Weiterleitung>(
           groupValue: wl,
           onChanged: (w) => setState(() => _e = _e.mit(weiterleitung: w)),
           child: Column(children: [
-            wahl(Weiterleitung.aus, 'Keine Weiterleitung', 'Es klingelt nur auf deinen Geräten.'),
+            wahl(Weiterleitung.aus, 'Keine Weiterleitung', 'Es klingelt nur auf Ihren Geräten.'),
             wahl(Weiterleitung.nichtErreichbar, 'Weiterleiten, wenn ich nicht abnehme',
-                'Zuerst klingeln deine Geräte, danach die Nummer unten – auch wenn gerade keines verbunden ist.'),
-            wahl(Weiterleitung.immer, 'Immer weiterleiten', 'Deine Geräte klingeln nicht, nur die Nummer unten.'),
+                'Zuerst klingeln Ihre Geräte, danach die Nummer unten – auch wenn gerade keines verbunden ist.'),
+            wahl(Weiterleitung.immer, 'Immer weiterleiten', 'Ihre Geräte klingeln nicht, nur die Nummer unten.'),
           ]),
         ),
         if (wl != Weiterleitung.aus) ...[
@@ -241,7 +241,7 @@ class _ErreichbarkeitKarteState extends State<ErreichbarkeitKarte> {
             key: const Key('sekunden'),
             initialValue: _e.sekunden,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Weiterleiten nach', helperText: 'so lange klingeln zuerst deine Geräte', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Weiterleiten nach', helperText: 'so lange klingeln zuerst Ihre Geräte', border: OutlineInputBorder()),
             items: [for (final s in Erreichbarkeit.sekundenWahl) DropdownMenuItem(value: s, child: Text('$s Sekunden'))],
             onChanged: (s) => setState(() => _e = _e.mit(sekunden: s)),
           ),
@@ -253,11 +253,11 @@ class _ErreichbarkeitKarteState extends State<ErreichbarkeitKarte> {
           value: _e.voicemail,
           onChanged: (v) => setState(() => _e = _e.mit(voicemail: v)),
           title: const Text('Voicemail'),
-          subtitle: const Text('Nimmt niemand ab, kann man dir eine Nachricht hinterlassen. Du hörst sie in '
+          subtitle: const Text('Nimmt niemand ab, kann man Ihnen eine Nachricht hinterlassen. Sie hören sie in '
               'Rosenweg Telefon. Nachrichten werden nach 90 Tagen gelöscht.'),
         ),
         const SizedBox(height: 4),
-        Text('In Gruppen (z. B. Ring-Group Technik) gilt deine Weiterleitung, deine Voicemail nicht – sonst nähme '
+        Text('In Gruppen (z. B. Ring-Group Technik) gilt Ihre Weiterleitung, Ihre Voicemail nicht – sonst nähme '
             'sie den Anruf für die ganze Gruppe an. Anrufe an Nummern ausserhalb des Rosenwegs kosten die '
             'Gemeinschaft Gebühren.', style: t.bodySmall?.copyWith(color: grau)),
         const SizedBox(height: 12),

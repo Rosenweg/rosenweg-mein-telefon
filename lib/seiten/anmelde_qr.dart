@@ -111,7 +111,7 @@ class _AnmeldeQrSeiteState extends State<AnmeldeQrSeite> with WidgetsBindingObse
       final s = await widget.api.appQrStand(id);
       if (s.eingeloest && mounted && _qr?.id == id) {
         setState(() {
-          _eingeloest = '${s.appName ?? 'Die App'} auf ${s.geraetName ?? 'deinem Handy'} ist angemeldet.';
+          _eingeloest = '${s.appName ?? 'Die App'} auf ${s.geraetName ?? 'Ihrem Handy'} ist angemeldet.';
           _qr = null;
         });
         await _holen();
@@ -140,10 +140,10 @@ class _AnmeldeQrSeiteState extends State<AnmeldeQrSeite> with WidgetsBindingObse
       QrArt.telefon => 'Am gesperrten geteilten Telefon „QR-Code scannen“ tippen und diesen Code vor die Kamera halten. '
           'Noch einfacher: Rosenweg-Karte hinten ans Telefon halten.',
       QrArt.app when widget.api.istGeteiltesTelefon =>
-        'In der Rosenweg-App auf deinem eigenen Handy „QR-Code scannen“ tippen und die Kamera auf diesen Code halten. '
-            'Der Code meldet die App mit deinem Konto an – zeig ihn nur deinem eigenen Handy. '
-            'Du bekommst dazu eine E-Mail.',
-      QrArt.app => 'In der Rosenweg-App auf deinem Handy „QR-Code scannen“ tippen und die Kamera auf diesen Code halten. '
+        'In der Rosenweg-App auf Ihrem eigenen Handy „QR-Code scannen“ tippen und die Kamera auf diesen Code halten. '
+            'Der Code meldet die App mit Ihrem Konto an – zeigen Sie ihn nur Ihrem eigenen Handy. '
+            'Sie bekommen dazu eine E-Mail.',
+      QrArt.app => 'In der Rosenweg-App auf Ihrem Handy „QR-Code scannen“ tippen und die Kamera auf diesen Code halten. '
           'Jede App meldet sich einzeln an. Ist die App auf diesem Gerät? Dann dort einfach „Mit Rosenweg-Konto anmelden“ tippen.',
     };
     final qr = _qr;
@@ -223,7 +223,7 @@ class _QrFehler extends StatelessWidget {
     // oder ein Portal, das ihn mit der Karte noch nicht ausgibt (vor 28.11.2026).
     if (fehler is KeineBerechtigung) {
       final text = art == QrArt.telefon
-          ? 'Dein Konto ist für geteilte Telefone nicht freigeschaltet. Melde dich bei der Technik.'
+          ? 'Ihr Konto ist für geteilte Telefone nicht freigeschaltet. Melden Sie sich bitte bei der Technik.'
           : 'Einen App-QR gibt es mit dieser Anmeldung gerade nicht (${fehlerText(fehler)}). '
               'Im Portal unter rosenweg4303.ch/smartphones geht es mit dem Rosenweg-Konto immer.';
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

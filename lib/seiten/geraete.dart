@@ -133,7 +133,7 @@ class _GeraeteSeiteState extends State<GeraeteSeite> {
     final nachricht = es.any((e) => e.quelle == Quelle.messenger)
         ? ' Der Messenger löscht dort beim nächsten Kontakt seine Chats.'
         : '';
-    final telefon = es.any((e) => e.quelle == Quelle.telefon) ? ' Deine Nummer klingelt dort dann nicht mehr.' : '';
+    final telefon = es.any((e) => e.quelle == Quelle.telefon) ? ' Ihre Nummer klingelt dort dann nicht mehr.' : '';
     if (!await frage(context, 'Abmelden?', '$was auf ${h.name} abmelden?$telefon$nachricht Neu anmelden geht jederzeit in der App.',
         ja: 'Abmelden', gefaehrlich: es.length > 1)) {
       return;
@@ -183,7 +183,7 @@ class _GeraeteSeiteState extends State<GeraeteSeite> {
           Abschnitt(
             titel: 'Geteilte Telefone',
             symbol: Icons.phone_android_outlined,
-            erklaerung: 'Hier bist du gerade angemeldet. Deine Nummer klingelt dort mit.',
+            erklaerung: 'Hier sind Sie gerade angemeldet. Ihre Nummer klingelt dort mit.',
             aktion: _darf
                 ? TextButton.icon(
                     key: const Key('telefon-anmelden'),
@@ -193,7 +193,7 @@ class _GeraeteSeiteState extends State<GeraeteSeite> {
                 : null,
             kind: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               if (!_darf)
-                const Hinweis('Dein Konto ist für geteilte Telefone nicht freigeschaltet. Melde dich bei der Technik.')
+                const Hinweis('Ihr Konto ist für geteilte Telefone nicht freigeschaltet. Melden Sie sich bitte bei der Technik.')
               else if (geteilt.isEmpty)
                 Text('An keinem geteilten Telefon angemeldet. Anmelden: Rosenweg-Karte hinten ans Telefon halten '
                     'oder „Anmelden“ tippen und den Anmelde-QR zeigen.', style: t.bodyMedium?.copyWith(color: grau)),
@@ -222,7 +222,7 @@ class _GeraeteSeiteState extends State<GeraeteSeite> {
           Abschnitt(
             titel: 'Eigene Handys',
             symbol: Icons.smartphone_outlined,
-            erklaerung: 'Rosenweg-Apps auf deinen Handys, je Handy einmal.',
+            erklaerung: 'Rosenweg-Apps auf Ihren Handys, je Handy einmal.',
             aktion: TextButton.icon(
                 key: const Key('handy-verbinden'),
                 onPressed: _handyVerbinden,
@@ -230,7 +230,7 @@ class _GeraeteSeiteState extends State<GeraeteSeite> {
                 label: const Text('Verbinden')),
             kind: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               if (_handys.isEmpty)
-                Text('Auf keinem eigenen Handy angemeldet. Mit „Verbinden“ klingelt deine Nummer auch auf deinem Handy.',
+                Text('Auf keinem eigenen Handy angemeldet. Mit „Verbinden“ klingelt Ihre Nummer auch auf Ihrem Handy.',
                     style: t.bodyMedium?.copyWith(color: grau)),
               for (final h in _handys) _HandyKarte(handy: h, beschaeftigt: _laeuft.contains(h.schluessel), abmelden: _abmelden),
               if (_fehlt.isNotEmpty) ...[
@@ -323,14 +323,14 @@ class _HandyVerbinden extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-          Text('Dein Handy verbinden', style: t.titleLarge),
+          Text('Ihr Handy verbinden', style: t.titleLarge),
           const SizedBox(height: 8),
           schritt(1, 'Auf dem Handy die Apps-Seite öffnen und „Rosenweg Telefon“ installieren (Android).'),
           schritt(2, 'Die App öffnen und „Mit Rosenweg-Konto anmelden“ tippen – oder die Rosenweg-Karte hinten ans Handy halten.'),
-          schritt(3, 'Fertig: das Handy erscheint unter „Eigene Handys“ und deine Nummer klingelt dort mit.'),
+          schritt(3, 'Fertig: das Handy erscheint unter „Eigene Handys“ und Ihre Nummer klingelt dort mit.'),
           const SizedBox(height: 4),
           Text('Fragt die App, ob sie im Hintergrund laufen darf, mit Ja antworten – sonst klingelt es nach ein paar '
-              'Minuten nicht mehr. Rosenweg Telefon telefoniert nur in der eigenen App und greift nicht in deine '
+              'Minuten nicht mehr. Rosenweg Telefon telefoniert nur in der eigenen App und greift nicht in Ihre '
               'normalen Anrufe ein.', style: t.bodySmall),
           const SizedBox(height: 16),
           FilledButton.icon(

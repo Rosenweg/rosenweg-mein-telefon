@@ -11,7 +11,7 @@ const appAngaben = RosenwegApp(
   kennung: 'ch.rosenweg4303.meintelefon',
   name: 'Rosenweg Mein Telefon',
   ordner: 'rosenweg-mein-telefon',
-  beschreibung: 'Deine Rosenweg-Nummer einstellen: Weiterleitung, Voicemail, Geräte, Anmelde-QR für geteilte Telefone und Apps.',
+  beschreibung: 'Ihre Rosenweg-Nummer einstellen: Weiterleitung, Voicemail, Geräte, Anmelde-QR für geteilte Telefone und Apps.',
   quelle: 'https://github.com/Rosenweg/rosenweg-mein-telefon',
   logo: AssetImage('assets/logo/rosenweg-mein-telefon-512.png'),
   // Farbe des Anmeldeschirms wie der Logo-Grund (assets/logo/erzeugen.sh GRUPPE);
